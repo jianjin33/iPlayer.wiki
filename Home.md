@@ -12,8 +12,17 @@
 提供各个Module(组件）间传递数据和通信的服务接口，组件间面向接口编程，实现完全解耦。
 #### 3. 业务Module层：
 视频模块，直播模块，tv模块等。所有模块依赖于中间服务层，为实现组件化单独运行和调试，本架构参考的>[DDComponent4Android](https://github.com/luojilab/DDComponentForAndroid),应用其编译脚本，实现module之间 间接依赖的关系，在编程期间对边界代码的处理。
+#### 4.Module层架构：
+各个Module层目前可选择MVP或基于databinding框架搭建MVVM架构。
+
 ### 三、框架选择
 #### 1. 网络框架：
-okhttp
-#### 2. Module之间跳转通信：
-Activity、Service、broadcast间的通信和传输数据，由于Module间没有直接的compile project（...）,这里自定义Router框架，仿照ARouter,权当练手。
+android自带okhttp作为基础，结合Retrofit+RxJava+RxAndroid对其进行封装，后两者已被android引入，只是版本较低，无需依赖。支持https；
+#### 2. rxlifecycle框架
+由于RxJava的引入访问网络回调会出现内存泄露等问题，就不再花费太多精力，直接使用rxlifecycle处理；
+#### 3. Module之间跳转通信：
+Activity、Service、Broadcast间的通信和传输数据，由于Module间没有直接的compile project（...）,这里自定义Router框架，仿照ARouter,权当练手；
+#### 4. 事件总线：
+EventBus或者RxBus,RxBus更为轻量级；
+#### 5.数据库：
+采用ORM框架GreenDao;
